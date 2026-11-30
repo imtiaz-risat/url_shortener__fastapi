@@ -26,20 +26,14 @@ Base.metadata.create_all(bind=engine)
 def shorten(long_url: str):
 
     # validate the long_url, check for existing url
-
-
-    # create the short code
-    short_code = hash(long_url)
     
+        
     # use a alphanumeric hashing formula/library
-    # fx = hashlib.sha256()
-    # encoded_url = long_url.encode()
-    # short_code = hashlib.sha256(encoded_url).hexdigest()
-    # short_code = short_code[:7]
-
+    encoded_url = long_url.encode()
+    short_code = hashlib.sha256(encoded_url).hexdigest()
+    short_code = short_code[:7]
 
     print(f"{type(short_code)}: {short_code}\n\n")
-
 
     with Session(engine) as session:
         query = select(ShortURL).where(ShortURL.long_url==long_url)
@@ -56,12 +50,9 @@ def shorten(long_url: str):
 
 @app.get("/redirect")
 def redirect(short_url: str):
-    # short = String(short_url)
     # find the long url against the short url
     with Session(engine) as session:
 
-        # print(type(short_url))
-        # print(type(ShortURL.short_url))
         query = select(ShortURL.long_url).where(ShortURL.short_url == short_url)
 
         long_url = session.scalars(query).first()
