@@ -2,18 +2,11 @@ from fastapi import FastAPI
 from sqlalchemy import String, select
 from sqlalchemy.orm import Session, Mapped, mapped_column
 from app.db.database import engine, Session, Base
+from app.models.shorturl import ShortURL
 import hashlib
 
 
 app = FastAPI()
-
-
-class ShortURL(Base):
-    __tablename__="shorturls"
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    short_url: Mapped[str] = mapped_column(String)
-    long_url: Mapped[str] = mapped_column(String)
 
 Base.metadata.create_all(bind=engine)
 
