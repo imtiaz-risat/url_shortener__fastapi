@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from sqlalchemy import String, select
 from sqlalchemy.orm import Session, Mapped, mapped_column
-from app.db.database import engine, Base
+from app.db.database import engine, Session, Base
 import hashlib
 
 
@@ -30,7 +30,7 @@ def shorten(long_url: str):
 
     print(f"{type(short_code)}: {short_code}\n\n")
 
-    with Session(engine) as session:
+    with Session() as session:
         query = select(ShortURL).where(ShortURL.long_url==long_url)
         exists = session.scalars(query).first()
 
@@ -46,7 +46,7 @@ def shorten(long_url: str):
 @app.get("/redirect")
 def redirect(short_url: str):
     # find the long url against the short url
-    with Session(engine) as session:
+    with Session() as session:
         query = select(ShortURL.long_url).where(ShortURL.short_url == short_url)
 
         long_url = session.scalars(query).first()
