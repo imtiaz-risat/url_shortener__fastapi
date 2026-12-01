@@ -2,6 +2,7 @@ from fastapi import APIRouter
 from sqlalchemy import select
 from app.db.database import Session
 from app.models.shorturl import ShortURL
+from app.schemas.urls import RedirectUrl
 
 
 router = APIRouter(prefix="/redirect")
@@ -15,6 +16,6 @@ def redirect(short_url: str):
         long_url = session.scalars(query).first()
 
         if long_url:
-            return { "long_url":long_url }
+            return RedirectUrl(url=long_url)
     
-    return {"message":"Url not Found"}
+    return RedirectUrl(message="Url doesn't exists")
