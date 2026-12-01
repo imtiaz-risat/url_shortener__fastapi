@@ -1,17 +1,12 @@
 from fastapi import FastAPI
-from sqlalchemy import create_engine, String, select
-from sqlalchemy.orm import Session, DeclarativeBase, Mapped, mapped_column
-
+from sqlalchemy import String, select
+from sqlalchemy.orm import Session, Mapped, mapped_column
+from app.db.database import engine, Base
 import hashlib
-
 
 
 app = FastAPI()
 
-engine = create_engine("sqlite:///shortener.db", echo=True)
-
-class Base(DeclarativeBase):
-    pass
 
 class ShortURL(Base):
     __tablename__="shorturls"
@@ -52,7 +47,6 @@ def shorten(long_url: str):
 def redirect(short_url: str):
     # find the long url against the short url
     with Session(engine) as session:
-
         query = select(ShortURL.long_url).where(ShortURL.short_url == short_url)
 
         long_url = session.scalars(query).first()
