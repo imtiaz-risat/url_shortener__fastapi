@@ -2,22 +2,16 @@ from fastapi import APIRouter
 from sqlalchemy import select
 from app.db.database import Session
 from app.models.shorturl import ShortURL
-import hashlib
+from app.services.hashing import short_hash
 
 router = APIRouter(prefix="/shorten")
 
 @router.post("/")
 def shorten(long_url: str):
 
-    # validate the long_url, check for existing url
+    # TODO: validate the long_url
     
-        
-    # use a alphanumeric hashing formula/library
-    encoded_url = long_url.encode()
-    short_code = hashlib.sha256(encoded_url).hexdigest()
-    short_code = short_code[:7]
-
-    print(f"{type(short_code)}: {short_code}\n\n")
+    short_code = short_hash(long_url)
 
     with Session() as session:
         query = select(ShortURL).where(ShortURL.long_url==long_url)
