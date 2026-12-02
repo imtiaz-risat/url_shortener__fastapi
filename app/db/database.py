@@ -1,10 +1,15 @@
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
+DATABASE_URL="postgresql+asyncpg://user:password@db:5432/shortener_db"
 
-engine = create_engine("sqlite:///shortener.db", echo=True)
+engine = create_async_engine(DATABASE_URL, pool_size=10)
 
-Session = sessionmaker(engine)
+AsyncSessionLocal = async_sessionmaker(bind=engine)
 
 class Base(DeclarativeBase):
     pass
+
+async def get_db():
+    async with AsyncSessionLocal() as session:
+        yield session

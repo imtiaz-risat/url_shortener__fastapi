@@ -1,28 +1,29 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from sqlalchemy import select
-from app.db.database import Session
+from app.db.database import get_db
 from app.models.shorturl import ShortURL
 from app.schemas.urls import ShortUrl
 from app.services.hashing import short_hash
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/shorten")
 
 @router.post("/")
-def shorten(long_url: str):
+async def shorten(long_url: str, session: AsyncSession = Depends(get_db)):
 
     # TODO: validate the long_url
     
     short_code = short_hash(long_url)
 
-    with Session() as session:
-        query = select(ShortURL).where(ShortURL.long_url==long_url)
-        exists = session.scalars(query).first()
+    query = select(ShortURL).where(ShortURL.long_url==long_url)
+    results = await session.scalars(query)
+    exists = results.first()
 
-        if exists:
-            return ShortUrl(short_code=exists.short_url, message="Existing url found")
+    if exists:
+        return ShortUrl(short_code=exists.short_url, message="Existing url found")
 
-        item = ShortURL(short_url=short_code, long_url=long_url)
-        session.add(item)
-        session.commit()
+    item = ShortURL(short_url=short_code, long_url=long_url)
+    session.add(item)
+    await session.commit()
 
     return ShortUrl(short_code=short_code)
