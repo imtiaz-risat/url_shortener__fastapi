@@ -14,6 +14,8 @@ async def validate(long_url: str):
             ]
         )
 
+    return long_url
+
 def is_http_or_https(scheme: str):
     return scheme in ("http", "https")
      

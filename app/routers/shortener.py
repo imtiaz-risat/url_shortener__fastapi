@@ -14,7 +14,7 @@ BASE_URL = "shortnd.xyz/"
 @router.post("/")
 async def shorten(long_url: str, session: AsyncSession = Depends(get_db)):
 
-    await validate(long_url)
+    long_url = await validate(long_url)
 
     query = select(ShortURL).where(ShortURL.long_url==long_url)
     results = await session.scalars(query)
