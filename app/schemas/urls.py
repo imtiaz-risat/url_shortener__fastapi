@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
 class ShortUrl(BaseModel):
-    short_code: str
+    short_url: str
     message: str | None = None
 
 class RedirectUrl(BaseModel):
