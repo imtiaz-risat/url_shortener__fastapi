@@ -5,11 +5,7 @@ from contextlib import asynccontextmanager
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    async with engine.begin() as session:
-        await session.run_sync(Base.metadata.create_all)
-
     yield
-
     await engine.dispose()
 
 app = FastAPI(lifespan=lifespan)
