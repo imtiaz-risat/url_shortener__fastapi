@@ -5,11 +5,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 BASE_URL = "shortnd.xyz/"
 
-async def createNewShortUrl(long_url: str, session: AsyncSession):
+async def createNewShortUrl(long_url: str, session: AsyncSession) -> ShortUrl:
     short_code = short_hash(long_url)
     
     short_url = BASE_URL + short_code
-    
     item = ShortURL(short_url=short_url, long_url=long_url)
     session.add(item)
     await session.commit() 
