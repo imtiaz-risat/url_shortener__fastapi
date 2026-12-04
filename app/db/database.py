@@ -5,7 +5,7 @@ DATABASE_URL="postgresql+asyncpg://user:password@db:5432/shortener_db"
 
 engine = create_async_engine(DATABASE_URL, pool_size=10)
 
-AsyncSessionLocal = async_sessionmaker(bind=engine)
+AsyncSessionLocal = async_sessionmaker(bind=engine, expire_on_commit=False)
 
 class Base(DeclarativeBase):
     pass
