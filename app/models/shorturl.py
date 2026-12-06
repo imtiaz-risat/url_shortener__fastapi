@@ -6,5 +6,5 @@ class ShortURL(Base):
     __tablename__="shorturls"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    short_url: Mapped[str] = mapped_column(String)
-    long_url: Mapped[str] = mapped_column(String)
+    short_url: Mapped[str] = mapped_column(String, index=True)
+    long_url: Mapped[str] = mapped_column(String, index=True)
