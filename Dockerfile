@@ -6,6 +6,6 @@ WORKDIR /app
 
 COPY . .
 
-RUN uv sync --frozen --no-cache
+RUN uv sync --frozen --no-cache --no-dev
 
 CMD ["uv", "run", "fastapi", "run", "--host", "0.0.0.0", "--port", "8000"]
